@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎓 114學年度學科能力測驗第四次聯合模擬考試 英文考科詳解</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; padding: 20px; background-color: #f4f7f6; color: #333; }
+        .container { max-width: 900px; margin: 0 auto; background: #fff; padding: 30px; border-radius: 12px; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1); }
+        h1 { color: #0056b3; border-bottom: 3px solid #0056b3; padding-bottom: 10px; margin-bottom: 25px; text-align: center; }
+        .query-section { margin-bottom: 30px; padding: 20px; border: 1px solid #ddd; border-radius: 8px; background-color: #e9f7ff; }
+        .query-section p { margin: 5px 0; line-height: 1.5; }
+        input[type="text"] { width: 100%; padding: 12px; margin-top: 10px; border: 2px solid #0056b3; border-radius: 6px; box-sizing: border-box; font-size: 16px; transition: border-color 0.3s; }
+        input[type="text"]:focus { border-color: #007bff; box-shadow: 0 0 5px rgba(0, 123, 255, 0.5); }
+        .button-group { display: flex; gap: 10px; margin-top: 15px; }
+        .action-button { padding: 10px 15px; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; transition: background-color 0.3s, opacity 0.3s; flex-grow: 1; }
+        #submitQuery { background-color: #007bff; color: white; }
+        #submitQuery:hover { background-color: #0056b3; }
+        #allAnswers { background-color: #28a745; color: white; }
+        #allAnswers:hover { background-color: #1e7e34; }
+        #allDetails { background-color: #6f42c1; color: white; }
+        #allDetails:hover { background-color: #563d7c; }
+        #clearOutput { background-color: #f8f9fa; color: #333; border: 1px solid #ccc; }
+        #clearOutput:hover { background-color: #e2e6ea; }
+
+        .solution-output { margin-top: 20px; padding: 20px; border-radius: 8px; background-color: #ffffff; border: 1px solid #ccc; }
+        .question-content { border-left: 5px solid #ff9800; padding-left: 15px; margin-bottom: 15px; background-color: #fff9e6; padding: 15px; border-radius: 6px; }
+        .question-content h3 { color: #d68300; margin-top: 0; }
+        .question-content .english-text, .question-content .chinese-text { font-size: 14px; margin: 5px 0; }
+        .correct-answer { font-weight: bold; color: #28a745; font-size: 1.1em; margin-top: 10px; }
+        .explanation-block { margin-top: 15px; padding: 15px; border-radius: 6px; background-color: #f0f0f0; }
+        .explanation-block h4 { color: #333; border-bottom: 2px solid #333; padding-bottom: 5px; margin-top: 0; }
+        .option-analysis { margin-top: 10px; padding: 10px; border-bottom: 1px dashed #ccc; }
+        .option-analysis:last-child { border-bottom: none; }
+        .correct-tag { color: #28a745; font-weight: bold; margin-right: 5px; }
+        .incorrect-tag { color: #dc3545; font-weight: bold; margin-right: 5px; }
+        .vocab-list { margin-bottom: 15px; padding: 15px; border: 1px dashed #0056b3; background-color: #eaf5ff; border-radius: 6px; }
+        .vocab-list h4 { color: #0056b3; margin-top: 0; }
+        .vocab-item { display: inline-block; margin-right: 20px; font-size: 14px; }
+        .special-note { background-color: #fff3cd; border-left: 5px solid #ffc107; padding: 10px; margin-top: 10px; border-radius: 4px; font-weight: bold; color: #856404; }
+        
+        .answer-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 15px; margin-top: 20px; }
+        .grid-item { background-color: #f8f9fa; border: 1px solid #ddd; padding: 10px; border-radius: 4px; text-align: center; }
+        .grid-item strong { font-size: 1.1em; color: #0056b3; }
+        .grid-item span { font-size: 1.2em; font-weight: bold; color: #28a745; display: block; margin-top: 5px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>🎓 114學年度學科能力測驗第四次聯合模擬考試 英文考科詳解</h1>
+
+    <div class="query-section">
+        <p>查詢單題詳解：請輸入題號 (1 - 53)</p>
+        <input type="text" id="questionInput" placeholder="輸入題號 (例如：15)">
+        <div class="button-group">
+            <button class="action-button" id="submitQuery">🟦 查詢 (Submit)</button>
+            <button class="action-button" id="allAnswers">🟩 所有答案 (All Answers)</button>
+            <button class="action-button" id="allDetails">🟪 所有詳解 (All Details)</button>
+            <button class="action-button" id="clearOutput">⬜ 清除 (Clear)</button>
+        </div>
+        <div id="solutionOutput" class="solution-output" style="display: none;"></div>
+    </div>
+</div>
+
+<script>
+    const questions = {
+        // --- 詞彙題 (Q1-10) ---
+        1: {
+            category: "詞彙題",
+            english: "Customs officers may randomly ______ travelers' suitcases or luggage to see if there's any restricted or undeclared item inside.",
+            chinese: "海關官員可能會隨機______旅客的行李箱或行李，看看裡面是否有任何違禁或未申報的物品。",
+            answer: "A",
+            options: {
+                A: { tag: "✅ 正確", text: "**inspect (V.)**：檢查、查驗。符合句中「海關官員檢查行李以查驗違禁品」的語境。", pos: "(A) inspect (V.) 檢查，查驗", context: "符合句意，海關官員的工作是對行李進行檢查。", reason: "Customs officers perform inspections to find restricted items." },
+                B: { tag: "❌ 錯誤", text: "**overlook (V.)**：忽略、俯瞰。不符合句意。", pos: "(B) overlook (V.) 忽略，俯瞰", context: "不符合句意，海關官員不會忽略違禁品。" },
+                C: { tag: "❌ 錯誤", text: "**harvest (V.)**：收穫、採集。不符合句意。", pos: "(C) harvest (V.) 收穫，採集", context: "不符合句意。" },
+                D: { tag: "❌ 錯誤", text: "**eliminate (V.)**：消除、淘汰。不符合句意。", pos: "(D) eliminate (V.) 消除，淘汰", context: "不符合句意，他們是檢查而不是消除行李。" }
+            }
+        },
+        2: {
+            category: "詞彙題",
+            english: "Though students vary widely in their abilities, the teacher always gives ______ feedback on their performances, offering constructive advice without bias.",
+            chinese: "儘管學生的能力差異很大，老師總會對他們的表現給予______的回饋，提供建設性的建議且不帶偏見。",
+            answer: "B",
+            options: {
+                A: { tag: "❌ 錯誤", text: "**dominant (adj.)**：主要的、支配性的。不符合句意。", pos: "(A) dominant (adj.) 主要的，支配性的", context: "不符合句意。" },
+                B: { tag: "✅ 正確", text: "**objective (adj.)**：客觀的。根據後句「**without bias** (不帶偏見)」，應選「客觀的」回饋。", pos: "(B) objective (adj.) 客觀的", context: "後方的 without bias (沒有偏見) 為線索，表示回饋是客觀的。" },
+                C: { tag: "❌ 錯誤", text: "**admirable (adj.)**：值得欽佩的。不符合句意。", pos: "(C) admirable (adj.) 值得欽佩的", context: "不符合句意。" },
+                D: { tag: "❌ 錯誤", text: "**courteous (adj.)**：有禮貌的、謙恭的。不符合句意。", pos: "(D) courteous (adj.) 有禮貌的", context: "不符合句意。" }
+            }
+        },
+        3: {
+            category: "詞彙題",
+            english: "In the presentation, the physician avoided technical terms and explained medical concepts to the audience in ______ English.",
+            chinese: "在簡報中，這位醫生避免使用技術術語，並以______的英語向觀眾解釋醫療概念。",
+            answer: "A",
+            options: {
+                A: { tag: "✅ 正確", text: "**plain (adj.)**：簡單的、清楚的。與前文「**avoided technical terms** (避免技術術語)」相對應，表示使用「簡單易懂的」英語。", pos: "(A) plain (adj.) 簡單的，清楚的", context: "與 avoided technical terms 呼應，使用簡單的（plain）英語來解釋。" },
+                B: { tag: "❌ 錯誤", text: "**native (adj.)**：本國的、天生的。不符合句意。", pos: "(B) native (adj.) 本國的，天生的", context: "不符合句意。" },
+                C: { tag: "❌ 錯誤", text: "**stiff (adj.)**：僵硬的、嚴肅的。不符合句意。", pos: "(C) stiff (adj.) 僵硬的，嚴肅的", context: "不符合句意。" },
+                D: { tag: "❌ 錯誤", text: "**expert (adj.)**：專家的、熟練的。不符合句意。", pos: "(D) expert (adj.) 專家的，熟練的", context: "不符合句意。" }
+            }
+        },
+        4: {
+            category: "詞彙題",
+            english: "To cover travel expenses on business trips, the company grants each sales representative a monthly ______ for taxi fares, train tickets, and hotel stays.",
+            chinese: "為了支付出差的旅費，公司每月給每位銷售代表一筆______用於支付計程車費、火車票和飯店住宿。",
+            answer: "D",
+            options: {
+                A: { tag: "❌ 錯誤", text: "**transfer (N.)**：轉移、調動。不符合句意。", pos: "(A) transfer (N.) 轉移，調動", context: "不符合句意。" },
+                B: { tag: "❌ 錯誤", text: "**reference (N.)**：參考、提及。不符合句意。", pos: "(B) reference (N.) 參考，提及", context: "不符合句意。" },
+                C: { tag: "❌ 錯誤", text: "**investment (N.)**：投資。不符合句意。", pos: "(C) investment (N.) 投資", context: "不符合句意。" },
+                D: { tag: "✅ 正確", text: "**allowance (N.)**：津貼、零用錢。指公司為員工支付特定費用（例如差旅費）而提供的固定款項。", pos: "(D) allowance (N.) 津貼，零用錢", context: "指支付出差費用的津貼，符合句意。" }
+            }
+        },
+        5: {
+            category: "詞彙題",
+            english: "A team of scientists discovered a strange ______ in the lake, which was later found to have caused the death of many fish.",
+            chinese: "一組科學家在湖中發現了一種奇怪的______，後來發現它導致了許多魚的死亡。",
+            answer: "B",
+            options: {
+                A: { tag: "❌ 錯誤", text: "**index (N.)**：索引、指標。不符合句意。", pos: "(A) index (N.) 索引，指標", context: "不符合句意。" },
+                B: { tag: "✅ 正確", text: "**substance (N.)**：物質。指在湖中發現的、導致魚類死亡的「物質」。", pos: "(B) substance (N.) 物質", context: "導致魚死亡的應是一種「物質」。" },
+                C: { tag: "❌ 錯誤", text: "**sample (N.)**：樣本、範例。不符合句意。", pos: "(C) sample (N.) 樣本，範例", context: "不符合句意。" },
+                D: { tag: "❌ 錯誤", text: "**incident (N.)**：事件、偶發事件。不符合句意。", pos: "(D) incident (N.) 事件，偶發事件", context: "不符合句意。" }
+            }
+        },
+        6: {
+            category: "詞彙題",
+            english: "When making new sales targets, be sure to set ______ ones with specific numbers or deadlines, so that employees can know how close they are to the goals.",
+            chinese: "在制定新的銷售目標時，務必設定具有明確數字或截止日期的______目標，以便員工知道他們離目標有多近。",
+            answer: "D",
+            options: {
+                A: { tag: "❌ 錯誤", text: "**industrial (adj.)**：工業的。不符合句意。", pos: "(A) industrial (adj.) 工業的", context: "不符合句意。" },
+                B: { tag: "❌ 錯誤", text: "**contemporary (adj.)**：當代的。不符合句意。", pos: "(B) contemporary (adj.) 當代的", context: "不符合句意。" },
+                C: { tag: "❌ 錯誤", text: "**fashionable (adj.)**：時尚的。不符合句意。", pos: "(C) fashionable (adj.) 時尚的", context: "不符合句意。" },
+                D: { tag: "✅ 正確", text: "**measurable (adj.)**：可測量的。後句提到「**with specific numbers or deadlines** (具有明確數字或截止日期)」，表示目標是「可量化的」。", pos: "(D) measurable (adj.) 可測量的", context: "根據 specific numbers or deadlines，目標應是可測量/量化的。" }
+            }
+        },
+        7: {
+            category: "詞彙題",
+            english: "As the massive wildfire raged through the neighborhood, families carried whatever they could and took ______ , desperate to find shelter.",
+            chinese: "當大規模野火肆虐整個社區時，家庭成員帶著他們能帶走的東西，並______，急切地尋找避難所。",
+            answer: "C",
+            options: {
+                A: { tag: "❌ 錯誤", text: "**aim (N.)**：目的、目標。", pos: "(A) aim (N.) 目的，目標", context: "take aim 瞄準，不符合句意。" },
+                B: { tag: "❌ 錯誤", text: "**stuff (N.)**：東西、物品。", pos: "(B) stuff (N.) 東西，物品", context: "take stuff 不常用，且不符合逃難的語境。" },
+                C: { tag: "✅ 正確", text: "**flight (N.)**：逃跑、飛翔。片語 **take flight** 意為「逃跑、逃離」。", pos: "(C) flight (N.) 逃跑，飛翔", context: "take flight (逃跑) 符合前文的 massive wildfire raged (大規模野火肆虐) 和後文 desperate to find shelter (絕望地尋找避難所) 的語境。" },
+                D: { tag: "❌ 錯誤", text: "**march (N.)**：行軍、齊步走。", pos: "(D) march (N.) 行軍，齊步走", context: "take march 不常用，不符合句意。" }
+            }
+        },
+        8: {
+            category: "詞彙題",
+            english: "As the island expanded its infrastructure to accommodate more tourists, it gradually ______ its water and other natural resources.",
+            chinese: "隨著島嶼擴大其基礎設施以容納更多遊客，它逐漸______其水資源和其他自然資源。",
+            answer: "B",
+            options: {
+                A: { tag: "❌ 錯誤", text: "**declined (V.)**：拒絕、下降。", pos: "(A) declined (V.) 拒絕，下降", context: "不符合句意，資源不是「下降」而是「耗盡」。" },
+                B: { tag: "✅ 正確", text: "**exhausted (V.)**：耗盡、使筋疲力盡。隨著遊客增加，自然資源逐漸被「耗盡」。", pos: "(B) exhausted (V.) 耗盡，使筋疲力盡", context: "指資源被耗盡。隨著遊客增加，島嶼的資源逐漸被耗盡，符合邏輯。" },
+                C: { tag: "❌ 錯誤", text: "**obscured (V.)**：遮蔽、使模糊。", pos: "(C) obscured (V.) 遮蔽，使模糊", context: "不符合句意。" },
+                D: { tag: "❌ 錯誤", text: "**suspended (V.)**：懸掛、暫停。", pos: "(D) suspended (V.) 懸掛，暫停", context: "不符合句意。" }
+            }
+        },
+        9: {
+            category: "詞彙題",
+            english: "Rather than covering every inch of the canvas with paint, the artist ______ left some areas blank to create visual effects.",
+            chinese: "藝術家沒有用顏料覆蓋畫布的每一寸，而是______留下一些空白區域來創造視覺效果。",
+            answer: "C",
+            options: {
+                A: { tag: "❌ 錯誤", text: "**vertically (adv.)**：垂直地。", pos: "(A) vertically (adv.) 垂直地", context: "不符合句意。" },
+                B: { tag: "❌ 錯誤", text: "**graciously (adv.)**：優雅地、親切地。", pos: "(B) graciously (adv.) 優雅地，親切地", context: "不符合句意。" },
+                C: { tag: "✅ 正確", text: "**deliberately (adv.)**：故意地、審慎地。藝術家是「故意」留下空白來創造效果。", pos: "(C) deliberately (adv.) 故意地，審慎地", context: "強調藝術家是有意識地、故意地（deliberately）運用留白技巧，而不是意外或隨意。" },
+                D: { tag: "❌ 錯誤", text: "**prosperously (adv.)**：繁榮地、成功地。", pos: "(D) prosperously (adv.) 繁榮地，成功地", context: "不符合句意。" }
+            }
+        },
+        10: {
+            category: "詞彙題",
+            english: "Companies must ______ to the country's regulations when importing goods; failure to do so may cause the products to be banned from entry.",
+            chinese: "公司進口貨物時必須______國家的法規；否則產品可能會被禁止入境。",
+            answer: "B",
+            options: {
+                A: { tag: "❌ 錯誤", text: "**adjust (V.)**：調整。需與介詞 to 連用，但通常指對情況進行調整，而非遵守法規。", pos: "(A) adjust (V.) 調整", context: "adjust to 指適應/調整，語意不符。" },
+                B: { tag: "✅ 正確", text: "**conform (V.)**：遵守、符合。片語 **conform to** 意為「遵守、符合」，後接法規 (regulations)。", pos: "(B) conform (V.) 遵守，符合", context: "conform to regulations (遵守法規) 是正確的用法，且符合句意。" },
+                C: { tag: "❌ 錯誤", text: "**appeal (V.)**：呼籲、吸引。片語 appeal to 意為「對...有吸引力」或「向...呼籲/上訴」。", pos: "(C) appeal (V.) 呼籲，吸引", context: "appeal to 呼籲/上訴，語意不符。" },
+                D: { tag: "❌ 錯誤", text: "**commute (V.)**：通勤。", pos: "(D) commute (V.) 通勤", context: "不符合句意。" }
+            }
+        },
+        // --- 綜合測驗 (Q11-20) ---
+        11: {
+            category: "綜合測驗 (文法/詞彙)",
+            english: "The meteoric rise indicates that the food delivery industry has turned it into a global market worth $150 billion (11) to reach $320 billion by 2029.",
+            chinese: "這飛速的增長表明外送行業已成為一個價值1500億美元的全球市場，(11) 預計到2029年將達到3200億美元。",
+            answer: "B",
+            options: {
+                A: { tag: "❌ 錯誤", text: "(A) , projected (N.)：結構不完整，且不是動詞。", pos: "(A) The following table: \"A) , projected (N.)\"", context: "結構錯誤，projected 作名詞時意思不符。" },
+                B: { tag: "✅ 正確", text: "**projecting (分詞構句)**：應為分詞構句，修飾主句的情況。原句為 *...and it is projected to reach...* 簡化為 *...projecting to reach...* (預計將達到)。", pos: "(B) B), projecting (Ving/分詞構句)", context: "使用現在分詞 'projecting' 構成獨立分詞構句，修飾主句的市場價值，表示市場預計將達到3200億美元。此為慣用表達，作修飾語，意為 'and it is projected to reach'。" },
+                C: { tag: "❌ 錯誤", text: "**(C) will project**：動詞形式錯誤，主語是 industry，需用 project *something* to reach。", pos: "(C) will project (V.)", context: "結構錯誤，需用被動或分詞構句。" },
+                D: { tag: "❌ 錯誤", text: "**(D) is projected**：動詞形式錯誤，主句已完整，此處不應再接一個完整的動詞片語。", pos: "(D) is projected (V.)", context: "結構錯誤，主句已完整，無法直接接 is projected。" }
+            }
+        },
+        12: {
+            category: "綜合測驗 (詞彙)",
+            english: "In fact, food delivery alone is (12) an estimated 3.6 million tons of $CO_{2}$ emissions annually.",
+            chinese: "事實上，單單食物外送每年就 (12) 估計360萬噸的二氧化碳排放。",
+            answer: "D",
+            options: {
+                A: { tag: "❌ 錯誤", text: "**(A) abundant in**：富含...的。不符合句意，外送不是富含排放量。", pos: "(A) abundant in (adj.) 富含...", context: "不符合句意。" },
+                B: { tag: "❌ 錯誤", text: "**(B) intent on**：專注於...的。不符合句意。", pos: "(B) intent on (adj.) 專注於...", context: "不符合句意。" },
+                C: { tag: "❌ 錯誤", text: "**(C) devoted to**：致力於...的。不符合句意。", pos: "(C) devoted to (adj.) 致力於...", context: "不符合句意。" },
+                D: { tag: "✅ 正確", text: "**(D) responsible for**：對...負有責任、造成...。指外送造成/產生了大量碳排放，符合語境。", pos: "(D) responsible for (adj.) 對...負有責任，造成...", context: "be responsible for (造成/負責) 符合語意，指食物外送造成了大量的碳排放。" }
+            }
+        },
+        13: {
+            category: "綜合測驗 (片語)",
+            english: "Households that spend just $63 per week on food delivery services generate a carbon footprint 450% higher than those that don't, and (13) these customers aren't in a small minority.",
+            chinese: "每週在外送服務上花費63美元的家庭，其碳足跡比不使用外送服務的家庭高出450%，而且 (13) 這些顧客絕非少數。",
+            answer: "C",
+            options: {
+                A: { tag: "❌ 錯誤", text: "**(A) on a large scale**：大規模地。不適合用作連接詞。", pos: "(A) on a large scale (phr.) 大規模地", context: "不適合此處語境。" },
+                B: { tag: "❌ 錯誤", text: "**(B) worse still**：更糟的是。語氣不符，前面並非單純的負面描述。", pos: "(B) worse still (phr.) 更糟的是", context: "語氣不符。" },
+                C: { tag: "✅ 正確", text: "**(C) by no means**：絕不、一點也不。**by no means**...**in a small minority** (絕非少數) 意指「他們佔了很大比例」，用來強調這些顧客很多。", pos: "(C) by no means (phr.) 絕不，一點也不", context: "by no means (絕不) 與 in a small minority 結合，表示「絕非少數」，強調顧客人數眾多，符合上下文。" },
+                D: { tag: "❌ 錯誤", text: "**(D) before long**：不久之後。不符合句意。", pos: "(D) before long (phr.) 不久之後", context: "不符合句意。" }
+            }
+        },
+        14: {
+            category: "綜合測驗 (情態助動詞)",
+            english: "When all these end up in landfills or oceans, the indecomposable materials in them (14) put wildlife in danger.",
+            chinese: "當所有這些最終進入垃圾掩埋場或海洋時，其中不可分解的材料 (14) 很可能會危及野生動物。",
+            answer: "D",
+            options: {
+                A: { tag: "❌ 錯誤", text: "**(A) were to**：假設語氣的未來可能。表達「如果發生...將會...」，此處應表達「很有可能」。", pos: "(A) were to (助動詞)", context: "不符合語氣，不是條件句的假設。" },
+                B: { tag: "❌ 錯誤", text: "**(B) might have been**：情態助動詞+完成式，表示對過去的推測。此處指對未來的可能性。", pos: "(B) might have been (情態助動詞)", context: "時態錯誤，指對過去的推測。" },
+                C: { tag: "❌ 錯誤", text: "**(C) must have**：情態助動詞+完成式，表示對過去的「強烈」推測。不符合句意。", pos: "(C) must have (情態助動詞)", context: "時態錯誤，指對過去的強烈推測。" },
+                D: { tag: "✅ 正確", text: "**(D) may well**：很有可能、很可能。**may well + V.** 表達可能性很高，符合「不可分解材料**很有可能**危及野生動物」的語境。", pos: "(D) may well (情態助動詞)", context: "may well (很有可能) 表示強烈可能性，符合邏輯和語氣。" }
+            }
+        },
+        15: {
+            category: "綜合測驗 (諺語/片語)",
+            english: "The new form of business is like (15) . As consumers and stakeholders in a shared planet, we must acknowledge the downside of our convenience-driven lifestyle...",
+            chinese: "這種新的商業模式就像 (15) 。作為共享地球上的消費者和利益相關者，我們必須承認我們便利驅動的生活方式的負面影響...",
+            answer: "C",
+            options: {
+                A: { tag: "❌ 錯誤", text: "**(A) a blessing in disguise**：塞翁失馬，焉知非福 (看似壞事實為好事)。本文強調負面影響，故不選。", pos: "(A) a blessing in disguise (phr.) 塞翁失馬，焉知非福", context: "本文指出外送雖然方便，但也帶來環境問題，所以它既有優點也有缺點，不是 a blessing in disguise (好事)。" },
+                B: { tag: "❌ 錯誤", text: "**(B) killing two birds with one stone**：一舉兩得 (同時達成兩件好事)。不符語意。", pos: "(B) killing two birds with one stone (phr.) 一舉兩得", context: "不符合語意。" },
+                C: { tag: "✅ 正確", text: "**(C) a double-edged sword**：雙面刃 (既有優點也有缺點)。上文提到「提供便利，但也加劇環境問題」，符合雙面刃的意涵。", pos: "(C) a double-edged sword (phr.) 雙面刃", context: "上文提到外送帶來便利 (優點)，但也加劇環境問題 (缺點)，所以它是 a double-edged sword (雙面刃)。" },
+                D: { tag: "❌ 錯誤", text: "**(D) two peas in a pod**：一模一樣 (極為相似的兩個人或物)。不符語意。", pos: "(D) two peas in a pod (phr.) 一模一樣", context: "不符合語意。" }
+            }
+        },
+        16: {
+            category: "綜合測驗 (詞彙)",
+            english: "This approach captivates readers by (16) them directly into pivotal events, as seen in Homer's The Iliad...",
+            chinese: "這種方法透過直接將讀者 (16) 進入關鍵事件來吸引他們，正如在荷馬的《伊利亞特》中所見...",
+            answer: "B",
+            options: {
+                A: { tag: "❌ 錯誤", text: "**(A) grilling (V.)**：燒烤、嚴厲盤問。", pos: "(A) grilling (V.) 燒烤，嚴厲盤問", context: "不符合句意。" },
+                B: { tag: "✅ 正確", text: "**(B) plunging (V.)**：使投入、使陷入。**plunge A into B** 意為「使 A 投入 B」，符合「將讀者直接帶入事件核心」的語意。", pos: "(B) plunging (V.) 使投入，使陷入", context: "plunge...into (使陷入/投入) 符合將讀者帶入事件核心的語境。" },
+                C: { tag: "❌ 錯誤", text: "**(C) stabbing (V.)**：刺、戳。", pos: "(C) stabbing (V.) 刺，戳", context: "不符合句意。" },
+                D: { tag: "❌ 錯誤", text: "**(D) mixing (V.)**：混合。", pos: "(D) mixing (V.) 混合", context: "不符合句意。" }
+            }
+        },
+        17: {
+            category: "綜合測驗 (詞彙)",
+            english: "\"In medias res\" is also widely used in modern novels, where the narrative opens with a (17) situation.",
+            chinese: "「in medias res」也廣泛用於現代小說中，敘事以一個 (17) 的情況開場。",
+            answer: "A",
+            options: {
+                A: { tag: "✅ 正確", text: "**(A) compelling (adj.)**：引人注目的、令人信服的。**in medias res** 的目的是吸引讀者，所以開場情況必須是「引人入勝的」。", pos: "(A) compelling (adj.) 引人注目的，令人信服的", context: "in medias res (倒敘法) 的目的是吸引讀者，所以情況必須是 compelling (引人注目的)。" },
+                B: { tag: "❌ 錯誤", text: "**(B) spiritual (adj.)**：精神上的。", pos: "(B) spiritual (adj.) 精神上的", context: "不符合句意。" },
+                C: { tag: "❌ 錯誤", text: "**(C) reluctant (adj.)**：不情願的。", pos: "(C) reluctant (adj.) 不情願的", context: "不符合句意。" },
+                D: { tag: "❌ 錯誤", text: "**(D) pessimistic (adj.)**：悲觀的。", pos: "(D) pessimistic (adj.) 悲觀的", context: "不符合句意。" }
+            }
+        },
+        18: {
+            category: "綜合測驗 (句型/片語)",
+            english: "(18) the narrative unfolds through flashbacks or dialogues do readers grasp the full context of preceding events.",
+            chinese: "(18) 透過倒敘或對話展開敘事，讀者才能掌握先前事件的完整背景。",
+            answer: "D",
+            options: {
+                A: { tag: "❌ 錯誤", text: "**(A) As soon as**：一...就...。後面不接倒裝句。", pos: "(A) As soon as (連接詞)", context: "As soon as 不引起倒裝。" },
+                B: { tag: "❌ 錯誤", text: "**(B) It is when**：強調句型，但 **do readers grasp** 為倒裝句，不適合使用 It is... that... 的結構。", pos: "(B) It is when (句型)", context: "結構錯誤，不符合 It is... that... 的強調句型。" },
+                C: { tag: "❌ 錯誤", text: "**(C) By the time**：到...的時候。不引起倒裝。", pos: "(C) By the time (連接詞)", context: "By the time 不引起倒裝。" },
+                D: { tag: "✅ 正確", text: "**(D) Not until**：直到...才...。**Not until + 子句/片語** 位於句首時，**主句需使用部分倒裝** (助動詞/be動詞+主詞+動詞)，故選 (D)。", pos: "(D) Not until (片語)", context: "只有 Not until 位於句首時，才會引起後面的倒裝 (do readers grasp)。句意為「直到敘事透過倒敘展開，讀者才掌握完整的背景」。" }
+            }
+        },
+        19: {
+            category: "綜合測驗 (詞彙)",
+            english: "This delayed revelation enhances (19) and encourages their active engagement.",
+            chinese: "這種延遲的揭示增強了 (19) 並鼓勵讀者積極參與。",
+            answer: "A",
+            options: {
+                A: { tag: "✅ 正確", text: "**(A) suspense (N.)**：懸念。延遲揭示資訊會增加故事的「懸念」。", pos: "(A) suspense (N.) 懸念", context: "延遲揭示資訊會增加故事的 suspense (懸念)。" },
+                B: { tag: "❌ 錯誤", text: "**(B) hesitation (N.)**：猶豫。", pos: "(B) hesitation (N.) 猶豫", context: "不符合句意。" },
+                C: { tag: "❌ 錯誤", text: "**(C) fantasy (N.)**：幻想。", pos: "(C) fantasy (N.) 幻想", context: "不符合句意。" },
+                D: { tag: "❌ 錯誤", text: "**(D) ignorance (N.)**：無知。", pos: "(D) ignorance (N.) 無知", context: "不符合句意。" }
+            }
+        },
+        20: {
+            category: "綜合測驗 (片語)",
+            english: "Readers are in turn drawn into the struggles and motivations of the characters, who are forced to confront the challenges (20) The immediacy fosters a dynamic connection...",
+            chinese: "讀者也因此被角色的掙扎和動機所吸引，這些角色被迫 (20) 面對挑戰。這種即時性促進了讀者與展開的戲劇之間的動態聯繫...",
+            answer: "C",
+            options: {
+                A: { tag: "❌ 錯誤", text: "**(A) off-key**：走調的、不和諧的。", pos: "(A) off-key (adj./adv.) 走調的", context: "不符合句意。" },
+                B: { tag: "❌ 錯誤", text: "**(B) all in**：精疲力盡的。", pos: "(B) all in (adj.) 精疲力盡的", context: "不符合句意。" },
+                C: { tag: "✅ 正確", text: "**(C) head-on (adv.)**：迎頭地、正面地。**confront...head-on** 意為「正面迎擊挑戰」。", pos: "(C) head-on (adv.) 迎頭地，正面地", context: "head-on (正面地) 符合 confront the challenges (面對挑戰) 的語境，表示正面迎擊挑戰。" },
+                D: { tag: "❌ 錯誤", text: "**(D) inside out**：裡外翻轉地、徹底地。", pos: "(D) inside out (adv.) 裡外翻轉地，徹底地", context: "不符合句意。" }
+            }
+        },
+        // --- 文意選填 (Q21-30) ---
+        21: {
+            category: "文意選填",
+            english: "Imagine standing on a dazzling sea of white. There, the horizon (21) and it becomes hard to tell where the sky ends and the land begins.",
+            chinese: "想像一下站在一片耀眼的白色海洋上。在那裡，地平線 (21) ，很難分辨天空從哪裡結束，大地從哪裡開始。",
+            answer: "G",
+            options: {
+                A: { tag: "❌ 錯誤", text: "(A) cracks (N./V.) 裂縫；破裂。不符合句意。", context: "地平線不會裂開。" },
+                B: { tag: "❌ 錯誤", text: "(B) shallow (adj.) 淺的。不符合句意，地平線不是淺的。", context: "詞性或語意不符。" },
+                C: { tag: "❌ 錯誤", text: "(C) compared (V.) 比較。不符合句意。", context: "地平線不會被比較。" },
+                D: { tag: "❌ 錯誤", text: "(D) iconic (adj.) 標誌性的。不符合句意，需動詞。", context: "詞性不符，需動詞。" },
+                E: { tag: "❌ 錯誤", text: "(E) landscape (N.) 景觀。不符合句意，需動詞。", context: "詞性不符，需動詞。" },
+                F: { tag: "❌ 錯誤", text: "(F) manipulation (N.) 操縱。不符合句意，需動詞。", context: "詞性不符，需動詞。" },
+                G: { tag: "✅ 正確", text: "(G) **blurs (V.)** 變模糊。由於鹽灘的反射，天空和地面界線模糊，地平線變模糊 (blurs)，符合句意。", context: "blurs (變模糊) 符合上下文，因天空和地面難以分辨，表示地平線模糊了。" },
+                H: { tag: "❌ 錯誤", text: "(H) treated (V.) 對待。不符合句意。", context: "不符合句意。" },
+                I: { tag: "❌ 錯誤", text: "(I) trick (N.) 訣竅；詭計。不符合句意，需動詞。", context: "詞性不符，需動詞。" },
+                J: { tag: "❌ 錯誤", text: "(J) variation (N.) 變化。不符合句意，需動詞。", context: "詞性不符，需動詞。" }
+            }
+        },
+        22: {
+            category: "文意選填",
+            english: "This (22) is so vast and flat that satellites use it to calibrate their instruments.",
+            chinese: "這個 (22) 非常廣闊和平坦，以至於衛星用它來校準儀器。",
+            answer: "E",
+            options: {
+                A: { tag: "❌ 錯誤", text: "(A) cracks (N./V.) 裂縫；破裂。不符合句意。", context: "不符合句意。" },
+                B: { tag: "❌ 錯誤", text: "(B) shallow (adj.) 淺的。不符合句意，需名詞。", context: "詞性或語意不符。" },
+                C: { tag: "❌ 錯誤", text: "(C) compared (V.) 比較。不符合句意。", context: "詞性不符，需名詞。" },
+                D: { tag: "❌ 錯誤", text: "(D) iconic (adj.) 標誌性的。不符合句意。", context: "詞性不符，需名詞。" },
+                E: { tag: "✅ 正確", text: "(E) **landscape (N.)** 景觀、景色。指整個鹽灘的景觀/地貌，符合「廣闊平坦」的描述。", context: "landscape (景觀) 指廣大平坦的鹽灘地貌，符合句意。" },
+                F: { tag: "❌ 錯誤", text: "(F) manipulation (N.) 操縱。不符合句意。", context: "不符合句意。" },
+                G: { tag: "❌ 錯誤", text: "(G) blurs (V.) 變模糊。不符合句意，需名詞。", context: "詞性不符，需名詞。" },
+                H: { tag: "❌ 錯誤", text: "(H) treated (V.) 對待。不符合句意，需名詞。", context: "詞性不符，需名詞。" },
+                I: { tag: "❌ 錯誤", text: "(I) trick (N.) 訣竅；詭計。不符合句意。", context: "不符合句意。" },
+                J: { tag: "❌ 錯誤", text: "(J) variation (N.) 變化。不符合句意。", context: "不符合句意。" }
+            }
+        },
+        23: {
+            category: "文意選填",
+            english: "Across the whole area, there is no more than a meter of (23) in elevation across its surface.",
+            chinese: "整個區域內，地表的海拔高度 (23) 不超過一公尺。",
+            answer: "J",
+            options: {
+                A: { tag: "❌ 錯誤", text: "(A) cracks (N./V.) 裂縫；破裂。不符合句意。", context: "不符合句意。" },
+                B: { tag: "❌ 錯誤", text: "(B) shallow (adj.) 淺的。不符合句意，需名詞。", context: "詞性或語意不符。" },
+                C: { tag: "❌ 錯誤", text: "(C) compared (V.) 比較。不符合句意。", context: "詞性不符，需名詞。" },
+                D: { tag: "❌ 錯誤", text: "(D) iconic (adj.) 標誌性的。不符合句意。", context: "詞性不符，需名詞。" },
+                E: { tag: "❌ 錯誤", text: "(E) landscape (N.) 景觀。不符合句意。", context: "不符合句意。" },
+                F: { tag: "❌ 錯誤", text: "(F) manipulation (N.) 操縱。不符合句意。", context: "不符合句意。" },
+                G: { tag: "❌ 錯誤", text: "(G) blurs (V.) 變模糊。不符合句意，需名詞。", context: "詞性不符，需名詞。" },
+                H: { tag: "❌ 錯誤", text: "(H) treated (V.) 對待。不符合句意，需名詞。", context: "詞性不符，需名詞。" },
+                I: { tag: "❌ 錯誤", text: "(I) trick (N.) 訣竅；詭計。不符合句意。", context: "不符合句意。" },
+                J: { tag: "✅ 正確", text: "(J) **variation (N.)** 變化、差異。指海拔高度的「變化」或「差異」極小，符合後文說微小的「小丘和小谷」僅有幾毫米高。", context: "variation (變化/差異) 符合句意，指海拔高度的差異極小。" }
+            }
+        },
+        24: {
+            category: "文意選填",
+            english: "From December to April, which is the rainy season, (24) sheets of water cover the salt flat, transforming it into a stunning mirror that reflects the sky.",
+            chinese: "從十二月到四月的雨季，(24) 的水覆蓋鹽灘，將其變成一面反射天空的驚艷鏡子。",
+            answer: "B",
+            options: {
+                A: { tag: "❌ 錯誤", text: "(A) cracks (N./V.) 裂縫；破裂。不符合句意，需形容詞。", context: "詞性不符，需形容詞。" },
+                B: { tag: "✅ 正確", text: "(B) **shallow (adj.)** 淺的。水像鏡子一樣反射天空，代表水層很薄/淺，故選 shallow (淺的)。", context: "shallow (淺的) 符合上下文，只有很淺的水才能形成鏡面效果。" },
+                C: { tag: "❌ 錯誤", text: "(C) compared (V.) 比較。不符合句意，需形容詞。", context: "詞性不符，需形容詞。" },
+                D: { tag: "❌ 錯誤", text: "(D) iconic (adj.) 標誌性的。不符合句意。", context: "不符合句意。" },
+                E: { tag: "❌ 錯誤", text: "(E) landscape (N.) 景觀。不符合句意，需形容詞。", context: "詞性不符，需形容詞。" },
+                F: { tag: "❌ 錯誤", text: "(F) manipulation (N.) 操縱。不符合句意，需形容詞。", context: "詞性不符，需形容詞。" },
+                G: { tag: "❌ 錯誤", text: "(G) blurs (V.) 變模糊。不符合句意，需形容詞。", context: "詞性不符，需形容詞。" },
+                H: { tag: "❌ 錯誤", text: "(H) treated (V.) 對待。不符合句意，需形容詞。", context: "詞性不符，需形容詞。" },
+                I: { tag: "❌ 錯誤", text: "(I) trick (N.) 訣竅；詭計。不符合句意，需形容詞。", context: "詞性不符，需形容詞。" },
+                J: { tag: "❌ 錯誤", text: "(J) variation (N.) 變化。不符合句意，需形容詞。", context: "詞性不符，需形容詞。" }
+            }
+        },
+        25: {
+            category: "文意選填",
+            english: "Although the Salar's famous mirror effect is rare during this time, visitors are (25) to another spectacular sight: polygon-shaped patterns covering the ground.",
+            chinese: "雖然在這段時間裡，烏尤尼鹽沼著名的鏡面效果很少見，但遊客們 (25) 另一種壯觀的景象：覆蓋地面的多邊形圖案。",
+            answer: "H",
+            options: {
+                A: { tag: "❌ 錯誤", text: "(A) cracks (N./V.) 裂縫；破裂。不符合句意。", context: "不符合句意。" },
+                B: { tag: "❌ 錯誤", text: "(B) shallow (adj.) 淺的。不符合句意，需動詞。", context: "詞性不符，需動詞。" },
+                C: { tag: "❌ 錯誤", text: "(C) compared (V.) 比較。不符合句意。", context: "不符合句意。" },
+                D: { tag: "❌ 錯誤", text: "(D) iconic (adj.) 標誌性的。不符合句意，需動詞。", context: "詞性不符，需動詞。" },
+                E: { tag: "❌ 錯誤", text: "(E) landscape (N.) 景觀。不符合句意，需動詞。", context: "詞性不符，需動詞。" },
+                F: { tag: "❌ 錯誤", text: "(F) manipulation (N.) 操縱。不符合句意，需動詞。", context: "詞性不符，需動詞。" },
+                G: { tag: "❌ 錯誤", text: "(G) blurs (V.) 變模糊。不符合句意。", context: "不符合句意。" },
+                H: { tag: "✅ 正確", text: "(H) **treated (V.)** 對待、款待。**be treated to sth.** 意為「享受...、被款待...」，指遊客有機會看到另一種景象。", context: "be treated to (享受/被款待) 是慣用片語，符合句意，表示遊客可以看到另一種景象。" },
+                I: { tag: "❌ 錯誤", text: "(I) trick (N.) 訣竅；詭計。不符合句意，需動詞。", context: "詞性不符，需動詞。" },
+                J: { tag: "❌ 錯誤", text: "(J) variation (N.) 變化。不符合句意，需動詞。", context: "詞性不符，需動詞。" }
+            }
+        },
+        26: {
+            category: "文意選填",
+            english: "As the salt dries out under the sun, it (26) and forms natural shapes that look like giant tiles.",
+            chinese: "當鹽在陽光下曬乾時，它會 (26) 並形成看起來像巨大瓷磚的自然形狀。",
+            answer: "A",
+            options: {
+                A: { tag: "✅ 正確", text: "(A) **cracks (V.)** 裂開。鹽灘在乾燥時會**裂開**並形成多邊形圖案，符合邏輯。", context: "cracks (裂開) 符合句意，鹽灘乾涸時會裂開形成圖案。" },
+                B: { tag: "❌ 錯誤", text: "(B) shallow (adj.) 淺的。不符合句意，需動詞。", context: "詞性不符，需動詞。" },
+                C: { tag: "❌ 錯誤", text: "(C) compared (V.) 比較。不符合句意。", context: "不符合句意。" },
+                D: { tag: "❌ 錯誤", text: "(D) iconic (adj.) 標誌性的。不符合句意，需動詞。", context: "詞性不符，需動詞。" },
+                E: { tag: "❌ 錯誤", text: "(E) landscape (N.) 景觀。不符合句意，需動詞。", context: "詞性不符，需動詞。" },
+                F: { tag: "❌ 錯誤", text: "(F) manipulation (N.) 操縱。不符合句意，需動詞。", context: "詞性不符，需動詞。" },
+                G: { tag: "❌ 錯誤", text: "(G) blurs (V.) 變模糊。不符合句意。", context: "不符合句意。" },
+                H: { tag: "❌ 錯誤", text: "(H) treated (V.) 對待。不符合句意。", context: "不符合句意。" },
+                I: { tag: "❌ 錯誤", text: "(I) trick (N.) 訣竅；詭計。不符合句意，需動詞。", context: "詞性不符，需動詞。" },
+                J: { tag: "❌ 錯誤", text: "(J) variation (N.) 變化。不符合句意，需動詞。", context: "詞性不符，需動詞。" }
+            }
+        },
+        27: {
+            category: "文意選填",
+            english: "They are one of the most (27) features of Salar de Uyuni and make the salt flat look even more magical.",
+            chinese: "它們是烏尤尼鹽沼最 (27) 的特色之一，使鹽灘看起來更加神奇。",
+            answer: "D",
+            options: {
+                A: { tag: "❌ 錯誤", text: "(A) cracks (N./V.) 裂縫；破裂。不符合句意，需形容詞。", context: "詞性不符，需形容詞。" },
+                B: { tag: "❌ 錯誤", text: "(B) shallow (adj.) 淺的。不符合句意。", context: "不符合句意。" },
+                C: { tag: "❌ 錯誤", text: "(C) compared (V.) 比較。不符合句意，需形容詞。", context: "詞性不符，需形容詞。" },
+                D: { tag: "✅ 正確", text: "(D) **iconic (adj.)** 標誌性的。指這些圖案是鹽灘最「標誌性」的特色之一。", context: "iconic (標誌性的) 符合句意，指多邊形圖案是鹽灘的著名特色。" },
+                E: { tag: "❌ 錯誤", text: "(E) landscape (N.) 景觀。不符合句意，需形容詞。", context: "詞性不符，需形容詞。" },
+                F: { tag: "❌ 錯誤", text: "(F) manipulation (N.) 操縱。不符合句意，需形容詞。", context: "詞性不符，需形容詞。" },
+                G: { tag: "❌ 錯誤", text: "(G) blurs (V.) 變模糊。不符合句意，需形容詞。", context: "詞性不符，需形容詞。" },
+                H: { tag: "❌ 錯誤", text: "(H) treated (V.) 對待。不符合句意，需形容詞。", context: "詞性不符，需形容詞。" },
+                I: { tag: "❌ 錯誤", text: "(I) trick (N.) 訣竅；詭計。不符合句意，需形容詞。", context: "詞性不符，需形容詞。" },
+                J: { tag: "❌ 錯誤", text: "(J) variation (N.) 變化。不符合句意，需形容詞。", context: "詞性不符，需形容詞。" }
+            }
+        },
+        28: {
+            category: "文意選填",
+            english: "Because the land is so flat and empty, clever optical illusions can be achieved through skillful (28) of props to create an interesting perspective effect.",
+            chinese: "由於地面非常平坦和空曠，可以透過巧妙地 (28) 道具來實現巧妙的視錯覺，從而創造有趣的透視效果。",
+            answer: "F",
+            options: {
+                A: { tag: "❌ 錯誤", text: "(A) cracks (N./V.) 裂縫；破裂。不符合句意。", context: "不符合句意。" },
+                B: { tag: "❌ 錯誤", text: "(B) shallow (adj.) 淺的。不符合句意，需名詞。", context: "詞性不符，需名詞。" },
+                C: { tag: "❌ 錯誤", text: "(C) compared (V.) 比較。不符合句意。", context: "詞性不符，需名詞。" },
+                D: { tag: "❌ 錯誤", text: "(D) iconic (adj.) 標誌性的。不符合句意。", context: "詞性不符，需名詞。" },
+                E: { tag: "❌ 錯誤", text: "(E) landscape (N.) 景觀。不符合句意。", context: "不符合句意。" },
+                F: { tag: "✅ 正確", text: "(F) **manipulation (N.)** 操縱、巧妙的處理。指巧妙地「處理/擺放」道具來達成視覺效果。", context: "manipulation (操縱/處理) 指巧妙地安排道具位置，符合上下文光學錯覺的製造。" },
+                G: { tag: "❌ 錯誤", text: "(G) blurs (V.) 變模糊。不符合句意，需名詞。", context: "詞性不符，需名詞。" },
+                H: { tag: "❌ 錯誤", text: "(H) treated (V.) 對待。不符合句意，需名詞。", context: "詞性不符，需名詞。" },
+                I: { tag: "❌ 錯誤", text: "(I) trick (N.) 訣竅；詭計。不符合句意。", context: "不符合句意。" },
+                J: { tag: "❌ 錯誤", text: "(J) variation (N.) 變化。不符合句意。", context: "不符合句意。" }
+            }
+        },
+        29: {
+            category: "文意選填",
+            english: "The (29) is to put the camera very close to the prop and have your friends stand farther away.",
+            chinese: "(29) 是將相機非常靠近道具，讓你的朋友站得更遠。",
+            answer: "I",
+            options: {
+                A: { tag: "❌ 錯誤", text: "(A) cracks (N./V.) 裂縫；破裂。不符合句意。", context: "不符合句意。" },
+                B: { tag: "❌ 錯誤", text: "(B) shallow (adj.) 淺的。不符合句意，需名詞。", context: "詞性不符，需名詞。" },
+                C: { tag: "❌ 錯誤", text: "(C) compared (V.) 比較。不符合句意。", context: "詞性不符，需名詞。" },
+                D: { tag: "❌ 錯誤", text: "(D) iconic (adj.) 標誌性的。不符合句意。", context: "詞性不符，需名詞。" },
+                E: { tag: "❌ 錯誤", text: "(E) landscape (N.) 景觀。不符合句意。", context: "不符合句意。" },
+                F: { tag: "❌ 錯誤", text: "(F) manipulation (N.) 操縱。不符合句意。", context: "不符合句意。" },
+                G: { tag: "❌ 錯誤", text: "(G) blurs (V.) 變模糊。不符合句意，需名詞。", context: "詞性不符，需名詞。" },
+                H: { tag: "❌ 錯誤", text: "(H) treated (V.) 對待。不符合句意，需名詞。", context: "詞性不符，需名詞。" },
+                I: { tag: "✅ 正確", text: "(I) **trick (N.)** 訣竅、秘訣。指製造視錯覺的「訣竅/秘訣」。", context: "trick (訣竅) 符合句意，指製造視錯覺的拍攝秘訣。" },
+                J: { tag: "❌ 錯誤", text: "(J) variation (N.) 變化。不符合句意。", context: "不符合句意。" }
+            }
+        },
+        30: {
+            category: "文意選填",
+            english: "The closer the camera is to the prop, the bigger the prop will look (30) to the people in the frame.",
+            chinese: "相機離道具越近，道具看起來就會越大，(30) 畫框中的人。",
+            answer: "C",
+            options: {
+                A: { tag: "❌ 錯誤", text: "(A) cracks (N./V.) 裂縫；破裂。不符合句意，需分詞/介系詞。", context: "詞性不符。" },
+                B: { tag: "❌ 錯誤", text: "(B) shallow (adj.) 淺的。不符合句意，需分詞/介系詞。", context: "詞性不符。" },
+                C: { tag: "✅ 正確", text: "(C) **compared (V.)** 比較。**compared to...** 意為「與...相比」，這裡作分詞修飾。", context: "compared to (與...相比) 是慣用片語，符合句意，指道具看起來會比人更大。" },
+                D: { tag: "❌ 錯誤", text: "(D) iconic (adj.) 標誌性的。不符合句意，需分詞/介系詞。", context: "詞性不符。" },
+                E: { tag: "❌ 錯誤", text: "(E) landscape (N.) 景觀。不符合句意，需分詞/介系詞。", context: "詞性不符。" },
+                F: { tag: "❌ 錯誤", text: "(F) manipulation (N.) 操縱。不符合句意，需分詞/介系詞。", context: "詞性不符。" },
+                G: { tag: "❌ 錯誤", text: "(G) blurs (V.) 變模糊。不符合句意，需分詞/介系詞。", context: "詞性不符。" },
+                H: { tag: "❌ 錯誤", text: "(H) treated (V.) 對待。不符合句意，需分詞/介系詞。", context: "詞性不符。" },
+                I: { tag: "❌ 錯誤", text: "(I) trick (N.) 訣竅；詭計。不符合句意，需分詞/介系詞。", context: "詞性不符。" },
+                J: { tag: "❌ 錯誤", text: "(J) variation (N.) 變化。不符合句意，需分詞/介系詞。", context: "詞性不符。" }
+            }
+        },
+        // --- 篇章結構 (Q31-34) ---
+        31: {
+            category: "篇章結構",
+            english: "Yawning is a universal human behavior, yet its contagious nature remains a fascinating mystery to scientists. Simply seeing someone yawn-or even just thinking about it can trigger the same response in ourselves, a phenomenon known as contagious yawning. (31) A widely accepted explanation highlights the role of mirror neurons...",
+            chinese: "打哈欠是一種普遍的人類行為，但其傳染性對科學家來說仍然是一個引人入勝的謎團。僅僅看到別人打哈欠——甚至只是想到它——就可能在我們自己身上引發同樣的反應，這種現象被稱為傳染性打哈欠。 (31) 一個廣泛接受的解釋強調了鏡像神經元的作用...",
+            answer: "E",
+            options: {
+                A: { tag: "❌ 錯誤", text: "選項 (A) 提到 ASD 患者，與前句的普遍現象及後句的鏡像神經元解釋聯繫不緊密。", context: "過早提到自閉症，跳躍過大，應先介紹傳染性哈欠的普遍意義。" },
+                B: { tag: "❌ 錯誤", text: "選項 (B) 提到兒童對親近夥伴的反應，屬於細節，不適合放在介紹完現象和準備解釋機制的過渡句。", context: "過於具體，不適合作為引出鏡像神經元的總述句。" },
+                C: { tag: "❌ 錯誤", text: "選項 (C) 描述鏡像神經元的作用，與後句 (A widely accepted explanation highlights the role of mirror neurons) 重複或銜接不自然。", context: "與後句解釋鏡像神經元的開頭句重複或銜接不流暢。" },
+                D: { tag: "❌ 錯誤", text: "選項 (D) 提到腦部掃描和特定腦區，屬於更深入的證據，應放在鏡像神經元解釋之後。", context: "屬於證據細節，應放在解釋之後。" },
+                E: { tag: "✅ 正確", text: "選項 (E) 作為現象和解釋之間的橋樑，總結了傳染性哈欠不僅僅是反射，還涉及到社會連結和同理心，**恰好引出**後文對鏡像神經元 (社會連結/同理心的基礎) 的解釋。", context: "選項 (E) 總結了傳染性打哈欠的深層意義（社會連結和同理心），恰好銜接下一句對鏡像神經元（empathy foundation）的解釋。" },
+            },
+            correct_content: "【正確選項內容】\n(E) Although it may seem like a simple reflex, researchers believe this behavior reveals important insights into how our brains are wired for social connection and even empathy."
+        },
+        32: {
+            category: "篇章結構",
+            english: "A widely accepted explanation highlights the role of mirror neurons, specialized brain cells that activate not only when we act but also when we observe the same action performed by others. (32) This automatic imitation appears to serve a deeper purpose: helping us understand and respond appropriately to others' emotional states, which in turn strengthens social bonding.",
+            chinese: "一個廣泛接受的解釋強調了鏡像神經元的作用，這是一種特殊的腦細胞，它們不僅在我們行動時激活，而且在我們觀察其他人執行相同行動時也會激活。 (32) 這種自動模仿似乎有一個更深層次的目的：幫助我們理解並適當地回應他人的情感狀態，進而加強社會聯繫。",
+            answer: "C",
+            options: {
+                A: { tag: "❌ 錯誤", text: "選項 (A) 提到 ASD 患者，過早，且與後句的 *This automatic imitation* 指代不符。", context: "過早提到自閉症，且與後句的指代不符。" },
+                B: { tag: "❌ 錯誤", text: "選項 (B) 提到兒童對親近夥伴的反應，屬於細節，不適合放在鏡像神經元的定義與作用之間。", context: "過於具體，不適合放在鏡像神經元機制剛介紹完的地方。" },
+                C: { tag: "✅ 正確", text: "選項 (C) 詳細描述了鏡像神經元的作用機制 (看到→觸發→模仿行為)，恰好銜接後一句的 **This automatic imitation** (這種自動模仿)，使其指代清晰。", context: "選項 (C) 解釋了鏡像神經元如何觸發模仿行為，完美銜接下一句的 **This automatic imitation** (這種自動模仿)。" },
+                D: { tag: "❌ 錯誤", text: "選項 (D) 提到腦部掃描證據，應放在解釋完機制後，作為佐證，與後面的 *Advancements in brain imaging* 銜接更佳。", context: "應放在機制解釋和後續腦部掃描證據之後。" },
+                E: { tag: "❌ 錯誤", text: "選項 (E) 已用在 (31)。", context: "選項已選。" }
+            },
+            correct_content: "【正確選項內容】\n(C) When we witness someone yawn, these neurons trigger similar neural patterns in our brain, prompting us to mimic the behavior unconsciously."
+        },
+        33: {
+            category: "篇章結構",
+            english: "Advancements in brain imaging, particularly functional MRI, have offered further evidence supporting this theory. (33) These areas are associated with recognizing emotions and planning social responses, suggesting that mirror neurons may provide a neural foundation for empathy.",
+            chinese: "腦部成像，特別是功能性磁振造影的進步，提供了支持這一理論的進一步證據。(33) 這些區域與識別情緒和規劃社會反應相關，表明鏡像神經元可能為同理心提供了神經基礎。",
+            answer: "D",
+            options: {
+                A: { tag: "❌ 錯誤", text: "選項 (A) 提到 ASD 患者，應放在段落結尾部分 (與兒童的例子一起) 討論個體差異。", context: "過早提到個體差異，應先放腦部掃描的具體證據。" },
+                B: { tag: "❌ 錯誤", text: "選項 (B) 提到兒童對親近夥伴的反應，屬於個體差異的例子，不適合放在腦部成像證據之後。", context: "過於具體，應放在更宏觀的證據之後。" },
+                C: { tag: "❌ 錯誤", text: "選項 (C) 已用在 (32)。", context: "選項已選。" },
+                D: { tag: "✅ 正確", text: "選項 (D) 提到腦部掃描的具體發現 (觀察打哈欠會激活涉及情緒處理的腦區)，恰好銜接後一句的 **These areas** (這些區域)，指代明確。", context: "選項 (D) 提供了具體的腦部掃描證據，並列出了涉及情緒處理的腦區，完美銜接下一句的 **These areas** (這些區域)。" },
+                E: { tag: "❌ 錯誤", text: "選項 (E) 已用在 (31)。", context: "選項已選。" }
+            },
+            correct_content: "【正確選項內容】\n(D) Brain scans show that observing a yawn activates brain regions involved in emotional processing, such as the anterior cingulate cortex and the right inferior frontal gyrus."
+        },
+        34: {
+            category: "篇章結構",
+            english: "Studies show that children under five rarely \"catch\" yawns from others, likely because their mirror neural system, critical for empathy, is still developing. (34) These findings suggest a strong link between contagious yawning and empathy, which develops gradually in childhood and varies across individuals.",
+            chinese: "研究顯示，五歲以下的兒童很少會「被」別人的哈欠傳染，這可能是因為他們對同理心至關重要的鏡像神經元系統仍在發展中。(34) 這些發現表明傳染性打哈欠與同理心之間存在著密切的聯繫，而同理心在兒童時期逐漸發展並因人而異。",
+            answer: "A",
+            options: {
+                A: { tag: "✅ 正確", text: "選項 (A) 提到患有自閉症譜系障礙 (ASD) 的人，他們也表現出較低的哈欠傳染性。這與前句的兒童例子 (缺乏同理心系統發育) 形成另一個例證，共同佐證了「傳染性哈欠與同理心」的關聯，以總結整個段落。", context: "選項 (A) 提出 ASD 患者的例子，與前句兒童的例子共同作為「傳染性哈欠與同理心發展」相關性的證據，完美總結本段的觀點。" },
+                B: { tag: "❌ 錯誤", text: "選項 (B) 提到的細節已被前一句 *children under five* 的研究涵蓋或可推論，且沒有選項 (A) 作為另一個特殊群體案例來得有力。", context: "與前句主題相似，但不如選項 (A) 作為另一特殊群體更有力地支持論點。" },
+                C: { tag: "❌ 錯誤", text: "選項 (C) 已用在 (32)。", context: "選項已選。" },
+                D: { tag: "❌ 錯誤", text: "選項 (D) 已用在 (33)。", context: "選項已選。" },
+                E: { tag: "❌ 錯誤", text: "選項 (E) 已用在 (31)。", context: "選項已選。" }
+            },
+            correct_content: "【正確選項內容】\n(A) Similarly, people with autism spectrum disorder (ASD) tend to show reduced yawn contagion."
+        },
+        // --- 閱讀測驗 I (Q35-38) ---
+        35: {
+            category: "閱讀測驗",
+            english: "What does the first paragraph mainly suggest?",
+            chinese: "第一段主要暗示了什麼？",
+            answer: "C",
+            options: {
+                A: { tag: "❌ 錯誤", text: "文章說「**It's common** (很常見) for people to hold onto things」，但接著說「**for some, this habit can become overwhelming and turn into a serious problem** (對某些人來說，這種習慣會變得難以應付，變成嚴重問題)」，並未說大多數人都有囤積問題。", context: "文章指出囤積是少數人的嚴重問題（a serious problem），而不是大多數人的問題（Most people have...）。" },
+                B: { tag: "❌ 錯誤", text: "文章說人們保留「**Old clothes, expired coupons, stacks of magazines**」，這些是作者認為**人們沒用**的物品，但囤積者不一定認為是「無用的」 (useless)，可能是出於情感依戀或擔心浪費。", context: "囤積者保留物品的原因是情感依戀或認為未來有用，不一定認為是無用的（useless items）。" },
+                C: { tag: "✅ 正確", text: "第一段首先提到人們常保有舊物，但隨後區分了這與「**overwhelming and turn into a serious problem**」的囤積行為。接著提到囤積是「**acquiring an excessive number of items, and store them in a chaotic manner**」，表明囤積不僅是擁有很多東西，更是一種難以控制的、混亂的嚴重問題。", context: "段落從一般習慣過渡到「**for some, this habit can become overwhelming and turn into a serious problem**」並描述其混亂特徵，強調它是一種嚴重的行為模式，而不僅僅是擁有很多東西。" },
+                D: { tag: "❌ 錯誤", text: "焦慮 (Anxiety) 在本文中沒有明確提及是囤積的直接或主要原因。文章提及的原因是：情感依戀、害怕浪費或認為物品未來有用。", context: "第一段沒有提及焦慮 (Anxiety)，只提到了情感依戀、害怕浪費等原因。" }
+            }
+        },
+        36: {
+            category: "閱讀測驗",
+            english: "What does *it* in the second paragraph refer to?",
+            chinese: "第二段中的 *it* 指的是什麼？",
+            answer: "B",
+            options: {
+                A: { tag: "❌ 錯誤", text: "it 是句中 **fall for it** 的受詞，指的是被「落入/相信」的東西，不是內疚 (guilt)。", context: "it 指的是人們相信的對象，而不是內疚感。" },
+                B: { tag: "✅ 正確", text: "該句為：**It's easy to see why people fall for it.**。前一句提到「**Sales promotions, advertising, and social media all fuel the idea that possessions equal happiness.** (銷售促銷、廣告和社群媒體都助長了『擁有物品等於幸福』的想法)」。因此 **it** 指的是這個「**idea that possessions equal happiness**」。", context: "it 指代的是前一句中由銷售、廣告和社群媒體助長的「**the idea that possessions equal happiness**」（擁有物品等於幸福的觀念）。" },
+                C: { tag: "❌ 錯誤", text: "這是囤積的原因之一，但不是人們「相信/落入」的對象。", context: "這是囤積的原因，但不是人們 fall for (落入) 的對象。" },
+                D: { tag: "❌ 錯誤", text: "這是囤積的定義，不是人們「相信/落入」的對象。", context: "這是一個區別，不是人們 fall for (落入) 的對象。" }
+            }
+        },
+        37: {
+            category: "閱讀測驗",
+            english: "Which of the following is NOT discussed in the passage?",
+            chinese: "下列哪一項**沒有**在文章中討論？",
+            answer: "D",
+            options: {
+                A: { tag: "✅ 有討論", text: "囤積的可能原因：**emotional attachment to objects, a fear of waste, or the belief that an item might be useful in the future**，以及 **linked to past trauma**。", context: "段落二和段落三討論了原因（情感依戀、害怕浪費、過去創傷）。" },
+                B: { tag: "✅ 有討論", text: "囤積的人口百分比：**around 2 to 6% of the population struggles with compulsive hoarding**。", context: "段落三估計了比例（around 2 to 6%）。" },
+                C: { tag: "✅ 有討論", text: "現實生活中的囤積案例：例如紐約婦女的家被物品塞滿導致救援人員無法進入，以及男子的囤積物造成火災危險。", context: "段落三提供了兩個現實案例（紐約婦女、火災危險）。" },
+                D: { tag: "❌ 未討論", text: "處理囤積的實用策略：文章最後只提到「**Recognizing the signs and understanding the emotional roots... is the first step** (辨識徵兆和理解情感根源是第一步)」，但沒有提供任何具體的解決或處理策略 (practical strategies)。", context: "文章只提到了第一步是「**Recognizing the signs and understanding the emotional roots**」，但沒有提供具體的處理或解決策略（practical strategies）。" }
+            }
+        },
+        38: {
+            category: "閱讀測驗",
+            english: "Which of the following people is most likely to be considered a hoarder, based on the passage?",
+            chinese: "根據文章，下列哪一個人最有可能被視為囤積者？",
+            answer: "D",
+            options: {
+                A: { tag: "❌ 錯誤", text: "Denny 的行為是 **thoughtful saving** (經過思考的節省/再利用)，與囤積者「**acquire an excessive number of items** (過度獲取大量物品)」和「**chaotic manner** (混亂方式儲存)」的特徵不同。", context: "Denny 的行為屬於 thoughtful saving (經過思考的節省/再利用)，不是囤積。" },
+                B: { tag: "❌ 錯誤", text: "Carrie 的問題是家具尺寸過大 (oversized furniture)，而非過度獲取物品 (excessive number of items) 導致的囤積。", context: "Carrie 的問題是家具尺寸，不是過度獲取物品。" },
+                C: { tag: "❌ 錯誤", text: "Amy 的問題是個人衛生差 (poor hygiene) 導致環境髒亂，雖然囤積常伴隨衛生問題，但其根本問題是「過度獲取與混亂儲存」，而不是單純的衛生問題。", context: "Amy 的問題是衛生差 (poor hygiene)，雖然囤積會導致衛生差，但其核心是過度獲取和混亂儲存。" },
+                D: { tag: "✅ 正確", text: "Alice 成長於貧困 (grew up in poverty)，「**often collects many of the same items to feel secure** (經常收集許多相同的物品以獲得安全感)」與文章中提到的囤積原因「**a fear of waste** (害怕浪費)」和「**maintaining a sense of control** (維持控制感)」最為吻合，且行為模式為**過度獲取** (many of the same items)。", context: "Alice 的行為（收集許多相同物品以獲得安全感）與文章中提到的囤積原因（害怕浪費、維持控制感、情感根源）最為吻合。" }
+            }
+        },
+        // --- 閱讀測驗 II (Q39-42) ---
+        39: {
+            category: "閱讀測驗 (圖片比對)",
+            english: "Which of the following pictures best depicts a pika?",
+            chinese: "下列哪張圖片最能描繪鼠兔 (pika)？",
+            answer: "C",
+            options: {
+                A: { tag: "❌ 錯誤", text: "圖片 (A) 有明顯的長耳朵和外露的短尾巴，看起來像兔子 (rabbit) 或野兔 (hare)，與文章描述的鼠兔 (rounded ears, lack of an external tail) 不符。", context: "圖 A 像兔子，有長耳朵和尾巴，與鼠兔描述（圓耳、無外露尾巴）不符。" },
+                B: { tag: "❌ 錯誤", text: "圖片 (B) 是站立姿勢，且看起來像一般老鼠 (rodent-like)，但耳朵形狀較尖，且全身外觀與描述不完全吻合。", context: "圖 B 像一般老鼠或倉鼠，耳朵較尖，不如圖 C 吻合。" },
+                C: { tag: "✅ 正確", text: "文章描述鼠兔具有「**rounded ears, lack of an external tail, and soft, dense fur** (圓形耳朵、缺乏外露的尾巴、柔軟濃密的毛皮)」，且屬於兔形目 (Lagomorpha)。圖片 (C) 展現了圓耳、無尾、身體圓滾，最符合描述。", context: "圖 C 具有圓耳、無外露尾巴、毛皮柔軟濃密，最符合文章對鼠兔（pika）的描述（rounded ears, lack of an external tail, and soft, dense fur）。" },
+                D: { tag: "❌ 錯誤", text: "圖片 (D) 有明顯的尾巴，且體型可能更接近倉鼠或土撥鼠。", context: "圖 D 有尾巴，且與描述不完全吻合。" }
+            }
+        },
+        40: {
+            category: "閱讀測驗",
+            english: "According to the passage, which of the following statements about pikas is true?",
+            chinese: "根據文章，關於鼠兔的下列敘述哪一項是正確的？",
+            answer: "B",
+            options: {
+                A: { tag: "❌ 錯誤", text: "文章說鼠兔「**do not hibernate** (不冬眠)」，但提到牠們會儲存「**haypiles**」作為「**for sustenance during the colder months** (在寒冷月份的食物來源)」，這表示牠們**需要**食物來度過冬天，而不是只需要很少的食物或水。", context: "雖然不冬眠，但會製作 haypiles 儲存食物，表示需要食物過冬，故錯誤。" },
+                B: { tag: "✅ 正確", text: "文章指出「**Rock-dwelling species tend to be solitary and territorial** (岩居物種傾向於獨居和劃定地盤)」，而「**burrowing species often live in family groups, exhibiting more social behaviors** (穴居物種常以家庭群體居住，表現出更多的社會行為)」。", context: "文章提到岩居物種是獨居和劃定地盤（solitary and territorial），穴居物種則生活在家庭群體（live in family groups），故正確。" },
+                C: { tag: "❌ 錯誤", text: "文章提到鼠兔會吃「**soft cecotropes**」來提取額外的營養，但它們的食物主要是植物材料 (various plant materials)；「**hard pellets**」是另一種類型的排泄物，但文章**沒有提到**牠們會吃硬顆粒。", context: "文章說牠們只會重新食用軟的 cecotropes 來提取額外營養，沒有說會吃硬的 pellets，故錯誤。" },
+                D: { tag: "❌ 錯誤", text: "文章說幼崽是「**altricial blind and nearly hairless** (晚熟的、失明且幾乎無毛)」，表示它們出生後非常虛弱，需要照護，不可能出生後立即離開母親。", context: "新生幼崽是晚熟、失明且幾乎無毛的（altricial blind and nearly hairless），不可能出生後立即離母，故錯誤。" }
+            }
+        },
+        41: {
+            category: "閱讀測驗",
+            english: "What does the author imply in the last paragraph?",
+            chinese: "作者在最後一段暗示了什麼？",
+            answer: "A",
+            options: {
+                A: { tag: "✅ 正確", text: "文章提到鼠兔是「**vital indicators of ecosystem health** (生態系統健康的重要指標)」，且對溫度變化敏感。當溫度升高時，牠們被迫「**retreat to higher elevations or face local extinction** (撤退到更高海拔或面臨局部滅絕)」，這暗示了牠們正在艱難地適應變暖的天氣。", context: "文章提到鼠兔對溫度敏感，被迫撤退或面臨滅絕，暗示牠們在適應變暖的氣候方面遇到了困難。" },
+                B: { tag: "❌ 錯誤", text: "文章只呼籲「**put more effort into conservation** (投入更多努力進行保育)」，但並沒有暗示自然保護區是唯一的生存場所。", context: "文章呼籲保育，但未暗示只有保護區才能生存。" },
+                C: { tag: "❌ 錯誤", text: "文章提到牠們面臨「**local extinction** (局部滅絕)」，與「**managed to survive and thrive** (設法生存和茁壯成長)」的說法矛盾。", context: "鼠兔面臨局部滅絕，與 managed to survive and thrive 矛盾。" },
+                D: { tag: "❌ 錯誤", text: "文章說牠們的敏感性使其成為「**early warning systems for climate shifts** (氣候變化的早期預警系統)」，這是牠們的價值，而非即將滅絕的原因 (intuitive sensitivity)。", context: "鼠兔的敏感性是牠們的價值，而非導致滅絕的原因。" }
+            }
+        },
+        42: {
+            category: "閱讀測驗",
+            english: "Here is a sentence: \"They have ninja-like moves, darting between rocks and vanishing into crevices before predators can even blink.\" Which paragraph is most suitable to have it as the final sentence?",
+            chinese: "這裡有一句話：「牠們擁有忍者般的動作，在捕食者眨眼之前，就能在岩石間穿梭並消失在縫隙中。」這句話最適合放在哪一段的結尾？",
+            answer: "B",
+            options: {
+                A: { tag: "❌ 錯誤", text: "第一段是介紹鼠兔的分類和基本特徵 (外觀)。", context: "第一段介紹鼠兔的分類和外觀，不適合此動作描述。" },
+                B: { tag: "✅ 正確", text: "第二段描述鼠兔的棲息地 (rocky slopes and meadows) 和運動方式：「**shorter hind limbs, resulting in a brisk scurry rather than bounding leaps when they move around** (後肢較短，移動時是輕快的疾跑而非跳躍)」。這句話描述了鼠兔在岩石間的**移動方式**，作為該段的結尾非常適合。", context: "第二段描述鼠兔的棲息地和行動方式（brisk scurry），這句話補充了鼠兔在岩石環境中的敏捷行動特點，作為結尾最適合。" },
+                C: { tag: "❌ 錯誤", text: "第三段描述鼠兔的飲食、行為和儲存食物的方式 (haypiles)。", context: "第三段描述飲食、儲存食物和繁殖，不適合此動作描述。" },
+                D: { tag: "❌ 錯誤", text: "第四段描述鼠兔的社會行為和繁殖行為。", context: "第四段描述社會和繁殖行為，不適合此動作描述。" }
+            }
+        },
+        // --- 閱讀測驗 III (Q43-46) ---
+        43: {
+            category: "閱讀測驗",
+            english: "What is the passage mainly about?",
+            chinese: "這篇文章主要關於什麼？",
+            answer: "B",
+            options: {
+                A: { tag: "❌ 錯誤", text: "自然災害 (natural disasters) 只是背景 (他的妻子在一條危險的小徑上死於一場事故)，而不是文章的中心主題。", context: "自然災害只是引發事件的背景，不是主旨。" },
+                B: { tag: "✅ 正確", text: "文章講述了 Dashrath Manjhi 挑戰自然障礙 (山脈) 並為社會帶來改變，但最後卻面臨社會冷漠 (indifference of a society) 的故事，這涵蓋了個人對環境和社會限制的「無聲抗爭」。", context: "文章講述 Manjhi 挑戰環境（鑿山）和最後面對社會（對他家庭的）冷漠，最符合「個人對環境與社會限制的無聲抗爭」。" },
+                C: { tag: "❌ 錯誤", text: "現代化是 Manjhi 獨自完成的，而不是政府計畫 (government projects)。", context: "鑿山是 Manjhi 獨自完成的，非政府計畫。" },
+                D: { tag: "❌ 錯誤", text: "愛情故事只是 Manjhi 動機的開端 (妻子死亡)，文章重點是他的奉獻、成就以及社會對其後人的冷漠。", context: "愛情故事只是動機，重點在於其後續的奉獻、成就與社會冷漠。" }
+            }
+        },
+        44: {
+            category: "閱讀測驗",
+            english: "Which of the following phrases from the passage refers to the mountains?",
+            chinese: "文章中下列哪個片語指的是山脈？",
+            answer: "C",
+            options: {
+                A: { tag: "❌ 錯誤", text: "A strong bond (強大的連結) 指的是村民之間的關係。", context: "指村民的關係。" },
+                B: { tag: "❌ 錯誤", text: "An invisible wall (看不見的牆) 指的是「距離 (distance)」對村莊的隔離，這由山脈造成，但**不是指山脈本身**。", context: "指距離造成的隔離（distance），不是指山脈本身。" },
+                C: { tag: "✅ 正確", text: "文章提到 Manjhi 誓言「**vowing to confront the mountains** (誓言對抗山脈)」，然後說「**he fought bravely against the unyielding monster** (他勇敢地對抗這個不屈不撓的怪物)」。因此 **the unyielding monster** 是對山脈的比喻。", context: "he fought bravely against **the unyielding monster** (他勇敢地對抗不屈不撓的怪物)，這個怪物指代的是他誓言對抗的 **the mountains**。" },
+                D: { tag: "❌ 錯誤", text: "The huge reverence (巨大的敬意) 指的是人們對 Manjhi 壯舉的崇敬。", context: "指人們對 Manjhi 的崇敬。" }
+            }
+        },
+        45: {
+            category: "閱讀測驗",
+            english: "What was the villagers' attitude toward Manjhi during the early years of his endeavor?",
+            chinese: "在 Manjhi 努力的早期，村民對他的態度是什麼？",
+            answer: "C",
+            options: {
+                A: { tag: "❌ 錯誤", text: "他們**懷疑**他成功的機會，並認為他瘋了，但文章中**沒有提到**他們試圖阻止他。", context: "文章沒有提到他們試圖阻止他。" },
+                B: { tag: "❌ 錯誤", text: "文章說他「**was soon dismissed by those around him as a madman** (很快被周圍的人視為瘋子)」，與「**noble and necessary** (高尚且必要)」的態度矛盾。", context: "他們將他視為 madman (瘋子)，與 noble and necessary 矛盾。" },
+                C: { tag: "✅ 正確", text: "文章說他「**was soon dismissed by those around him as a madman for embarking on an impossible mission** (很快被周圍的人視為瘋子，因為他從事一項不可能的任務)」。**madman** 表示他們認為他是**不理性且不切實際的**。", context: "他們將他視為 **madman** (瘋子) 並駁斥他的任務是 **impossible** (不可能的)，表示他們認為他是不理性 (irrational) 且不切實際 (unrealistic) 的。" },
+                D: { tag: "❌ 錯誤", text: "他們認為他瘋了，與「**supported him and were optimistic** (支持他且樂觀)」的態度矛盾。", context: "他們認為他瘋了，與支持他矛盾。" }
+            }
+        },
+        46: {
+            category: "閱讀測驗",
+            english: "According to the passage, which of the following statements is true?",
+            chinese: "根據文章，下列哪一項敘述是正確的？",
+            answer: "D",
+            options: {
+                A: { tag: "❌ 錯誤", text: "他的妻子死於「**dreadful accident on the perilous trail** (在危險小徑上的一場可怕事故)」，而不是在協助他鑿山的過程中。", context: "妻子死於危險小徑上的意外，不是在協助鑿山的過程中。" },
+                B: { tag: "❌ 錯誤", text: "Manjhi 獲得了「**Mountain Man**」的稱號，他的事蹟廣為人知，並非默默無名 (unknown)。諷刺的是他的後代依然貧困，而非他本人默默無聞。", context: "Manjhi 本人獲得稱號且廣為人知，並非默默無名（unknown）。諷刺的是其後代的處境。" },
+                C: { tag: "❌ 錯誤", text: "他的後代「**reportedly received only a meager payment** (據報導只收到微薄的報酬)」，「**barely enough to build a house** (幾乎不足以蓋一棟房子)」，這與「**substantial amount** (大量金額)」和「**changed their life** (改變了他們的生活)」矛盾。", context: "他的後代只收到 meager payment (微薄的報酬)，幾乎不足以蓋房，故錯誤。" },
+                D: { tag: "✅ 正確", text: "Manjhi 看到距離是「**an invisible wall, cutting them off from the possibilities of another world** (一道看不見的牆，將他們與另一個世界的可能性隔絕)」。在妻子死後，他決定鑿出一條通道「**to carve a passage through the stone barriers to reach the more prosperous towns beyond** (鑿穿石頭屏障以到達更繁榮的城鎮)」，以解決這種隔離。", context: "文章指出距離是 an invisible wall (看不見的牆) 隔離了村民，Manjhi 鑿山的目的正是要到達更繁榮的城鎮，打破這種隔離。" }
+            }
+        },
+        // --- 混合題 (Q47-50) ---
+        47: {
+            category: "混合題 (填充)",
+            english: "While some people value the freedom and (47) offered by online anonymity, others worry that it can make the Internet a hotbed for all evils...",
+            chinese: "雖然有些人珍視網路匿名所提供的自由和 (47) ，但其他人擔心這會使網路成為所有邪惡的溫床...",
+            answer: "protection",
+            explanation: {
+                correct: "根據表達支持的發言者 (A, C, D, G)，他們都提到了匿名帶來的**保護** (protection)：\n* **(A) Katie:** **protected** me from any possible workplace or social discrimination.\n* **(C) Daniel:** Anonymity **protects** me from harassment.\n* **(D) Natalie:** Requiring real identities online is likely to put the lives of activists... in danger. Many of them live under tyrannical regimes, and exposing their identities could mean imprisonment or worse.\n* **(G) Jupiter:** Anonymity can **protect** personal freedom in the digital age。\n因此，除了 freedom 之外，人們所珍視的另一項優點是 **protection** (保護)。",
+                alternative: "可接受的答案為 **protection** 或 **security**。"
+            }
+        },
+        48: {
+            category: "混合題 (填充)",
+            english: "...where illegal activities are committed, and people are discriminated against or (48) .",
+            chinese: "...在那裡，非法活動得以進行，人們受到歧視或 (48) 。",
+            answer: "harassed",
+            explanation: {
+                correct: "根據表達反對的發言者 (B, C, E, F, H)，他們提到了匿名的負面影響，包括：\n* **(B) Gregory:** a breeding ground for crime (犯罪)\n* **(C) Daniel:** protect me from **harassment** (騷擾)\n* **(E) Sabrina:** take advantage of children (利用兒童)\n* **(H) Veronica:** Ever been called names daily by 'ghosts' online? (網路霸凌)\n空格前有 **discriminated against** (受到歧視)，空格後接 **or**，語意應為並列的負面行為，且須為動詞的過去分詞作補語。因此，根據 C 和 H 的內容，應填入 **harassed** (受到騷擾)。",
+                alternative: "可接受的答案為 **harassed**。"
+            }
+        },
+        49: {
+            category: "混合題 (多選)",
+            english: "From (A) to (H) in the above forum discussion, which ONES show a supportive attitude toward online anonymity?",
+            chinese: "在上述論壇討論中，從 (A) 到 (H) 哪些人對網路匿名表示支持態度？",
+            answer: "A, C, D, G",
+            options: {
+                A: { tag: "✅ 正確", text: "(A) Katie：匿名保護她免受歧視。", context: "支持匿名。" },
+                B: { tag: "❌ 錯誤", text: "(B) Gregory：認為匿名是犯罪溫床，應終止，故反對。", context: "反對匿名。" },
+                C: { tag: "✅ 正確", text: "(C) Daniel：匿名保護她免受騷擾。", context: "支持匿名。" },
+                D: { tag: "✅ 正確", text: "(D) Natalie：視匿名為基本權利，保護記者和活動家。", context: "支持匿名。" },
+                E: { tag: "❌ 錯誤", text: "(E) Sabrina：擔心匿名讓犯罪分子利用兒童，故反對。", context: "反對匿名。" },
+                F: { tag: "❌ 錯誤", text: "(F) Wayne：擔心匿名導致虛假評論，故反對。", context: "反對匿名。" },
+                G: { tag: "✅ 正確", text: "(G) Jupiter：認為匿名保護個人自由和數據安全。", context: "支持匿名。" },
+                H: { tag: "❌ 錯誤", text: "(H) Veronica：擔心匿名導致網路霸凌（trolls），故反對。", context: "反對匿名。" }
+            }
+        },
+        50: {
+            category: "混合題 (簡答)",
+            english: "Which phrase on the forum discussion means \"seize an opportunity to do something one enjoys\"?",
+            chinese: "論壇討論中哪個片語意指「抓住機會做某件自己喜歡的事情」？",
+            answer: "have a field day",
+            explanation: {
+                correct: "在 (B) Gregory 的發言中提到：「Anonymity has made and will continue to make the Internet a breeding ground for crime as criminals may **have a field day** hiding behind anonymity.」\n* **have a field day** (盡情狂歡、趁機作樂、大顯身手) 意指抓住機會做某件自己享受的事情（通常帶有負面或不受控制的含義，如犯罪者盡情犯罪）。",
+                alternative: "無"
+            }
+        },
+        // --- 非選擇題：中譯英 (Q51-52) ---
+        51: {
+            category: "中譯英",
+            english: "許多雇主在面試中問出乎意料的問題，以觀察求職者如何回應。",
+            chinese: "許多雇主在面試中問出乎意料的問題，以觀察求職者如何回應。",
+            answer: "Many employers ask unexpected questions in interviews to see how job applicants react/respond.",
+            explanation: {
+                correct: "Many employers ask **unexpected/unusual/surprising** questions in interviews to **observe/see** how job applicants **react/respond/answer**.",
+                alternative: "句型結構合理、用詞精準且翻譯自然即可。關鍵詞：Many employers, unexpected questions, observe/see, how, job applicants, react/respond。"
+            }
+        },
+        52: {
+            category: "中譯英",
+            english: "這些問題沒有標準答案，而是用來評估他們的邏輯思考能力。",
+            chinese: "這些問題沒有標準答案，而是用來評估他們的邏輯思考能力。",
+            answer: "There are no standard answers to these questions; instead, they are used to evaluate their logical thinking ability/skills.",
+            explanation: {
+                correct: "**There are no standard answers to** these questions; **instead/rather**, they are used **to evaluate/assess** their **logical thinking ability/skills/capability**.",
+                alternative: "句型結構合理、用詞精準且翻譯自然即可。關鍵詞：no standard answers, instead, used to evaluate, logical thinking ability。"
+            }
+        },
+        // --- 非選擇題：英文作文 (Q53) ---
+        53: {
+            category: "英文作文",
+            english: "（提示：以下兩張圖呈現兩種用餐時不同的樣貌及情境。請寫一篇英文作文，文分兩段。第一段描述圖A與圖B所展現的用餐型態各有什麼特色。第二段說明你認為3C產品對於用餐體驗的影響是利大於弊還是弊大於利，並說明你的理由。）",
+            chinese: "（提示：請依照英文提示撰寫一篇約120字的英文作文。）",
+            answer: "（範文僅供參考，實際得分依考生論述結構、詞彙、文法等要素而定。）",
+            explanation: {
+                correct: "【段落一：描述圖 A 與圖 B 的用餐型態與特色】\n* **圖 A (傳統/社交用餐):** 展現家人/朋友間面對面、積極互動的社交場景 (social setting)。人們將注意力集中在彼此和食物上，表現出歡笑和親密 (laughter and intimacy)。特色：**Enhanced human connection and focus on the meal itself.**\n* **圖 B (數位/分散式用餐):** 展現家庭成員各自被電子產品（筆電、平板、手機）吸引的場景。雖然坐在同一張桌子，但彼此之間沒有眼神交流或對話 (lack eye contact or conversation)。特色：**Digital distraction, parallel consumption, and reduced interaction.**\n\n【段落二：論述 3C 產品對用餐體驗的影響（利大於弊或弊大於利）並說明理由】\n* **選擇「弊大於利」 (Drawbacks outweigh benefits):**\n    * **理由：** 3C 產品嚴重分散注意力 (causes significant distraction)，阻礙了用餐的社交功能 (hampers the social function of meals)，而社交功能是維繫家庭和人際關係的關鍵 (key to maintaining family bonds)。用餐時間應是專注於享受食物和與人連結的機會。\n* **選擇「利大於弊」 (Benefits outweigh drawbacks):**\n    * **理由：** 3C 產品在獨自用餐或等待時提供娛樂 (provide entertainment during solo dining or waiting)，讓用餐時間更有效率 (more efficient)，例如在午餐時處理工作 (deal with work during lunch)。對於內向者，也能減少社交壓力 (reduce social pressure)。",
+                alternative: "作文評分重點：字數需達 120 字；文分兩段，內容須完全符合提示要求 (一段描述特色，二段論述利弊並給理由)；文法、句型、用詞需正確流暢，具備高層次表達能力。"
+            }
+        },
+    };
+
+    const questionInput = document.getElementById('questionInput');
+    const submitQuery = document.getElementById('submitQuery');
+    const allAnswers = document.getElementById('allAnswers');
+    const allDetails = document.getElementById('allDetails');
+    const clearOutput = document.getElementById('clearOutput');
+    const solutionOutput = document.getElementById('solutionOutput');
+    const questionKeys = Object.keys(questions).filter(key => key.length <= 2).map(Number).sort((a, b) => a - b);
+
+
+    function getSolutionHtml(qNum) {
+        const qData = questions[qNum];
+        if (!qData) return `<p style="color: #dc3545;">🚨 錯誤：題號 ${qNum} 不存在。</p>`;
+        
+        let html = '';
+        const isFillInOrTranslation = [47, 48, 49, 50, 51, 52, 53].includes(parseInt(qNum));
+        const isFillInTheBlanks = qNum >= 21 && qNum <= 30;
+        const isMultiChoice = qNum === 49;
+        const isEssay = qNum === 53;
+
+        html += `<div class="question-content">
+                    <h3>${qData.category}：第 ${qNum} 題</h3>
+                    <p class="english-text"><strong>英文原文:</strong> ${qData.english}</p>
+                    <p class="chinese-text"><strong>中文翻譯:</strong> ${qData.chinese}</p>
+                </div>`;
+
+        if (isFillInTheBlanks) {
+            html += `<div class="vocab-list">
+                        <h4>詞彙選項列表 (Q21-30)</h4>
+                        <div class="vocab-item">(A) cracks (N./V.) 裂縫；破裂</div>
+                        <div class="vocab-item">(B) shallow (adj.) 淺的</div>
+                        <div class="vocab-item">(C) compared (V.) 比較</div>
+                        <div class="vocab-item">(D) iconic (adj.) 標誌性的</div>
+                        <div class="vocab-item">(E) landscape (N.) 景觀</div>
+                        <div class="vocab-item">(F) manipulation (N.) 操縱</div>
+                        <div class="vocab-item">(G) blurs (V.) 變模糊</div>
+                        <div class="vocab-item">(H) treated (V.) 對待</div>
+                        <div class="vocab-item">(I) trick (N.) 訣竅；詭計</div>
+                        <div class="vocab-item">(J) variation (N.) 變化</div>
+                    </div>`;
+        }
+
+        if (isFillInOrTranslation && !isMultiChoice) {
+             // 混合題填空、中譯英、作文
+            html += `<div class="correct-answer">正確答案：${qData.answer}</div>
+                    <div class="explanation-block">
+                        <h4>說明:</h4>
+                        <p>${qData.explanation.correct}</p>
+                        ${qData.explanation.alternative ? `<div class="special-note">備註：${qData.explanation.alternative}</div>` : ''}
+                    </div>`;
+
+        } else {
+             // 選擇題 (單字/綜合/閱讀/篇章/混合多選)
+            html += `<div class="correct-answer">正確答案：(${qData.answer})</div>
+                    <div class="explanation-block">
+                        <h4>說明:</h4>`;
+            for (const key in qData.options) {
+                const option = qData.options[key];
+                html += `<div class="option-analysis">
+                            <span class="${option.tag === '✅ 正確' ? 'correct-tag' : 'incorrect-tag'}">${option.tag} (${key})：</span>
+                            ${option.text}
+                            ${qData.category === '篇章結構' && option.tag === '✅ 正確' && qData.correct_content ? qData.correct_content : ''}
+                        </div>`;
+            }
+            html += `</div>`;
+        }
+       
+        return html;
+    }
+
+    function displayAllAnswersGrid() {
+        let gridHtml = '<h3>🟩 1 - 53 題 快速對答表</h3><div class="answer-grid">';
+        
+        questionKeys.forEach(qNum => {
+            const qData = questions[qNum];
+            let answerDisplay = qData.answer;
+
+            if (qNum >= 51 && qNum <= 53) {
+                 // 非選題答案簡化處理
+                answerDisplay = qNum === 53 ? "作文" : "填充/翻譯";
+            } else if (qNum === 47 || qNum === 48) {
+                answerDisplay = qData.answer;
+            } else if (qNum === 49) {
+                answerDisplay = `(${qData.answer.split(', ').join(', ')})`;
+            } else if (qNum === 50) {
+                answerDisplay = qData.answer;
+            } else {
+                answerDisplay = `(${qData.answer})`;
+            }
+
+            gridHtml += `<div class="grid-item">
+                            <strong>Q${qNum}</strong>
+                            <span>${answerDisplay}</span>
+                        </div>`;
+        });
+
+        gridHtml += '</div>';
+        solutionOutput.innerHTML = gridHtml;
+        solutionOutput.style.display = 'block';
+    }
+
+    function displayAllDetailsList() {
+        let listHtml = '<h3>🟪 1 - 53 題 完整詳解列表</h3>';
+        
+        questionKeys.forEach(qNum => {
+            listHtml += getSolutionHtml(qNum);
+        });
+
+        solutionOutput.innerHTML = listHtml;
+        solutionOutput.style.display = 'block';
+    }
+
+    function handleSingleQuery() {
+        const input = questionInput.value.trim();
+        const qNum = parseInt(input);
+
+        if (qNum >= 1 && qNum <= 53) {
+            const output = getSolutionHtml(qNum);
+            solutionOutput.innerHTML = output;
+            solutionOutput.style.display = 'block';
+        } else {
+            solutionOutput.innerHTML = `<p style="color: #dc3545;">🚨 錯誤：請輸入有效的題號 (1 - 53)。</p>`;
+            solutionOutput.style.display = 'block';
+        }
+        questionInput.value = '';
+    }
+
+    function handleClear() {
+        solutionOutput.innerHTML = '';
+        solutionOutput.style.display = 'none';
+        questionInput.value = '';
+    }
+
+    // Event Listeners
+    submitQuery.addEventListener('click', handleSingleQuery);
+    allAnswers.addEventListener('click', displayAllAnswersGrid);
+    allDetails.addEventListener('click', displayAllDetailsList);
+    clearOutput.addEventListener('click', handleClear);
+
+    questionInput.addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') {
+            handleSingleQuery();
+        }
+    });
+
+</script>
+
+</body>
+</html>
